@@ -1,21 +1,8 @@
 from nicegui import ui
 
-def page_a():
-    ui.label('Это страница A')
-    # Ссылка на страницу B
-    ui.link('Перейти на страницу B', '/page-b')
+with ui.dialog() as dialog, ui.card():
+    ui.label('Привет, мир!')
+    ui.button('Закрыть', on_click=dialog.close)
 
-def page_b():
-    ui.label('Это страница B')
-    # Ссылка обратно на страницу A
-    ui.link('Вернуться на страницу A', '/page-a')
-
-@ui.page('/')
-def main():
-    ui.sub_pages({
-        '/page-a': page_a,
-        '/page-b': page_b,
-        '/': lambda: ui.label('Главная. Выберите страницу.'),
-    })
-
-ui.run()
+ui.button('Открыть диалог', on_click=dialog.open)
+ui.run(native=True)
