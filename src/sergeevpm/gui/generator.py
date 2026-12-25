@@ -32,13 +32,13 @@ def _build_card(state):
     # удаляет сам диалог (issue #3028). В client.content canary живёт вечно.
     client = ui.context.client
     with client.content:
-        with ui.dialog() as dialog, ui.card().classes("gap-4"):
-            ui.label("Генератор паролей").classes("text-xl font-bold")
+        with ui.dialog() as dialog, ui.card().classes("gap-4 pm-dialog-card"):
+            ui.label("Генератор паролей").classes("pm-dialog-title")
 
-            password = ui.input("Пароль").classes("w-96")
+            password = ui.input("Пароль").classes("w-96 pm-mono")
 
-            length = ui.slider(min=4, max=64, value=16).classes("w-96")
-            ui.label().bind_text_from(length, "value", lambda v: f"Длина: {v}")
+            length = ui.slider(min=4, max=64, value=16).classes("w-96 pm-slider")
+            ui.label().bind_text_from(length, "value", lambda v: f"Длина: {v}").classes('pm-dim-text')
 
             with ui.row():
                 lower = ui.checkbox("a-z", value=True)
@@ -47,8 +47,8 @@ def _build_card(state):
                 symbols = ui.checkbox("!@#$%", value=True)
 
             with ui.row():
-                ui.button("Сгенерировать", on_click=generate)
-                ui.button("Сохранить", on_click=apply)
+                ui.button("Сгенерировать", on_click=generate).classes('pm-btn-accent')
+                ui.button("Сохранить", on_click=apply).classes('pm-btn-success')
                 ui.button("Отмена", on_click=dialog.close).props("flat")
 
     state.update(

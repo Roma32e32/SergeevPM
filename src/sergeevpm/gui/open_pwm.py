@@ -23,6 +23,7 @@ def open_pwm():
             ui.notify("Файл успешно открыт и расшифрован")
 
     #nav()
-    ui.input("Введите путь").style("width: 400px").bind_value(app.storage.client, "path")
-    ui.input("Пароль", password=True).style("width: 400px").bind_value(app.storage.client, "password")
-    ui.button("Открыть", on_click=new_cf).style("width: 400px")
+    with ui.column().classes('pm-open'):
+        ui.input("Введите путь").style("width: 400px").bind_value(app.storage.client, "path")
+        ui.input("Пароль", password=True).style("width: 400px").bind_value(app.storage.client, "password")
+        ui.button("Открыть", on_click=new_cf).style("width: 400px").classes('pm-btn-accent')
