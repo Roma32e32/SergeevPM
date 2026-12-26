@@ -1,6 +1,4 @@
-from pathlib import Path
-from aes_bridge import encrypt
-from backend.record import Record
+from backend import Record
 from ast import literal_eval
 
 

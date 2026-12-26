@@ -1,9 +1,8 @@
 from nicegui import ui, app
 
-from backend.search import search
-from backend.save import save
-from backend.record import Record, new_record
-from aes_bridge import encrypt, decrypt
+from backend import search
+from backend import save
+from backend import new_record
 from gui.generator import open_generator
 
 

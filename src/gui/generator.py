@@ -1,6 +1,6 @@
 from nicegui import ui, app
-from backend.generate import generate_password
-from backend.save import save
+from backend import generate_password
+from backend import save
 
 
 # диалог создаётся один раз на клиента и переиспользуется

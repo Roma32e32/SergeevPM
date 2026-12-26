@@ -1,7 +1,7 @@
 [project]
 name = "sergeevpm"
 version = "0.1.0"
-description = "Add your description here"
+description = "SergeevPM — менеджер паролей"
 requires-python = ">=3.14"
 dependencies = [
     "aes-bridge>=2.0.4",
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-sergeevpm = "sergeevpm:main"
+sergeevpm = "main:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
